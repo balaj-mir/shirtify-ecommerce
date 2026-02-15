@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Shirtify</title>
+    <link rel="stylesheet" href="orderinfo.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="orders-container">
+        <header class="page-header">
+            <div class="title-group">
+                <span class="box-icon">📦</span>
+                <h1>My Orders</h1>
+            </div>
+            <button class="btn-outline" onclick="location.href='../shopscreen/shopscreen.html'">
+                <span class="icon">🛒</span> Continue Shopping
+            </button>
+        </header>
+
+        <div class="orders-list">
+            <div class="order-card" onclick="viewOrder('A717DA7D')">
+                <div class="order-content">
+                    <div class="product-preview">
+                        <img src="cotton t-shirt.jpg" alt="Shirt">
+                        <img src="vintage t-shirt.jpg" alt="Shirt">
+                        <img src="premium blend t-shirt.jpg" alt="Shirt">
+                    </div>
+                    <div class="order-info">
+                        <div class="info-header1">
+                            <span class="order-num">Order #A717DA7D</span>
+                            <span class="badge pending">Pending</span>
+                        </div>
+                        <p class="date">November 30, 2025</p>
+                        <p class="item-count">3 items</p>
+                    </div>
+                </div>
+                <div class="order-total">
+                    <div class="total-text">
+                        <span class="label">Total</span>
+                        <span class="price">Rs 7625.00</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+
+            <div class="order-card" onclick="viewOrder('A717DA7D')">
+                <div class="order-content">
+                    <div class="product-preview">
+                        <img src="cotton t-shirt.jpg" alt="Shirt">
+                        <img src="vintage t-shirt.jpg" alt="Shirt">
+                        <img src="premium blend t-shirt.jpg" alt="Shirt">
+                    </div>
+                    <div class="order-info">
+                        <div class="info-header">
+                            <span class="order-num">Order #A717DA7D</span>
+                            <span class="badge confirmed">Confirmed</span>
+                        </div>
+                        <p class="date">November 30, 2025</p>
+                        <p class="item-count">3 items</p>
+                    </div>
+                </div>
+                <div class="order-total">
+                    <div class="total-text">
+                        <span class="label">Total</span>
+                        <span class="price">Rs 7625.00</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+            </div>
+    </main>
+
+    <script src="orderinfo.js"></script>
+    <script>
+        // header-loader.js
+        function loadHeader() {
+            fetch('../header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading header:', error));
+        }
+
+        // Run the function when the page loads
+        window.onload = loadHeader;
+    </script>
+</body>
+</html>

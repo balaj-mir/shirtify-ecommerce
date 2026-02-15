@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Shirtify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #e5e7eb;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #e5e7eb;
+        }
+
+        .timeline-item.active::before {
+            background: #3b82f6;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .timeline-item.completed::before {
+            background: #10b981;
+            box-shadow: 0 0 0 2px #10b981;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 0.5rem;
+            bottom: 2rem;
+            width: 2px;
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+            <a href="orderhistory.html" class="text-blue-600 hover:underline mb-4 inline-block">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Orders
+            </a>
+            <h1 class="text-3xl font-bold text-gray-900">Track Order</h1>
+        </div>
+
+        <!-- Order Details -->
+        <div id="order-details" class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+        <!-- Order Timeline -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-6">Order Status</h2>
+            <div id="order-timeline" class="timeline">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="text-center py-16">
+            <i class="fas fa-spinner fa-spin text-blue-600 text-4xl mb-4"></i>
+            <p class="text-gray-600">Loading order details...</p>
+        </div>
+    </main>
+
+    <script src="ordertracking.js"></script>
+    <script>
+        function loadHeader() {
+            fetch('../header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading header:', error));
+        }
+        window.onload = loadHeader;
+    </script>
+</body>
+
+</html>
