@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Try-On - Shirtify AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .step-active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .upload-dashed {
+            border: 2px dashed #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .upload-dashed:hover {
+            border-color: #2563eb;
+            background-color: #f8fafc;
+        }
+
+        .design-card-selected {
+            ring: 4px solid #2563eb;
+            transform: scale(0.98);
+        }
+
+        .loader-dots div {
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+
+        .loader-dots div:nth-child(1) {
+            left: 8px;
+            animation: loader-dots1 0.6s infinite;
+        }
+
+        .loader-dots div:nth-child(2) {
+            left: 8px;
+            animation: loader-dots2 0.6s infinite;
+        }
+
+        .loader-dots div:nth-child(3) {
+            left: 32px;
+            animation: loader-dots2 0.6s infinite;
+        }
+
+        .loader-dots div:nth-child(4) {
+            left: 56px;
+            animation: loader-dots3 0.6s infinite;
+        }
+
+        @keyframes loader-dots1 {
+            0% {
+                transform: scale(0);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes loader-dots3 {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(0);
+            }
+        }
+
+        @keyframes loader-dots2 {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(24px, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">AI Virtual Try-On</h1>
+            <p class="mt-3 text-lg text-gray-500">See how your designs look on you before you buy.</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="flex justify-center mb-12">
+            <div class="flex space-x-8 text-sm font-medium">
+                <span id="step-1-label" class="step-active pb-2 px-4 cursor-pointer">1. Upload Photo</span>
+                <span id="step-2-label" class="text-gray-400 pb-2 px-4 cursor-pointer">2. Select Design</span>
+                <span id="step-3-label" class="text-gray-400 pb-2 px-4 cursor-pointer">3. Generate AI Preview</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Photo Upload -->
+        <div id="step-1-container" class="space-y-8">
+            <div class="max-w-xl mx-auto">
+                <div id="photo-dropzone"
+                    class="upload-dashed rounded-3xl p-12 text-center cursor-pointer relative overflow-hidden bg-white shadow-sm">
+                    <input type="file" id="photo-upload" class="hidden" accept="image/*">
+                    <div id="upload-prompt">
+                        <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-camera text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Upload your photo</h3>
+                        <p class="text-gray-500 text-sm mb-4">Click or drag and drop your front-facing photo</p>
+                        <p class="text-xs text-gray-400 italic">For best results, wear a plain shirt in a well-lit area.
+                        </p>
+                    </div>
+                    <img id="user-photo-preview" class="hidden w-full h-full object-contain absolute inset-0 bg-white">
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button id="to-step-2" disabled
+                        class="bg-gray-300 text-white px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                        Next Step <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Design Selection -->
+        <div id="step-2-container" class="hidden space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="designs-grid">
+                <!-- Designs will be loaded here -->
+            </div>
+            <div id="no-designs" class="hidden text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
+                <i class="fas fa-palette text-gray-200 text-6xl mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-700">No designs found</h3>
+                <p class="text-gray-500 mt-2">Create a design in the Studio first!</p>
+                <a href="../customizescreen/customizescreen.html"
+                    class="mt-6 inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Design
+                    Studio</a>
+            </div>
+            <div class="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <button onclick="goToStep(1)" class="text-gray-500 hover:text-gray-700 font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back
+                </button>
+                <button id="to-step-3" disabled
+                    class="bg-gray-300 text-white px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                    Try This On <i class="fas fa-magic"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: AI Generation & Result -->
+        <div id="step-3-container" class="hidden flex flex-col items-center">
+            <div id="ai-processing" class="text-center py-20 space-y-6">
+                <div class="relative w-32 h-32 mx-auto">
+                    <div class="absolute inset-0 border-4 border-blue-100 rounded-full"></div>
+                    <div
+                        class="absolute inset-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin">
+                    </div>
+                    <i
+                        class="fas fa-robot text-blue-600 text-4xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Shirtify AI is working...</h2>
+                <div class="loader-dots flex justify-center space-x-1">
+                    <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
+                    <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
+                    <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
+                </div>
+                <p class="text-gray-500 max-w-md mx-auto">Applying your design to your photo using our proprietary
+                    virtual try-on engine. This usually takes 5-10 seconds.</p>
+            </div>
+
+            <div id="ai-result" class="hidden w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="rounded-3xl overflow-hidden shadow-2xl bg-white p-4 border border-gray-100">
+                    <img id="result-photo" src="" alt="Virtual Try-on Result" class="w-full h-auto rounded-2xl">
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-green-50 p-6 rounded-2xl border border-green-100">
+                        <div class="flex items-center gap-3 text-green-700 font-bold text-xl mb-2">
+                            <i class="fas fa-check-circle"></i> Result Ready!
+                        </div>
+                        <p class="text-green-600">The AI has successfully mapped your custom design onto your body with
+                            realistic lighting and texture.</p>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <button onclick="addToCartFromResult()"
+                            class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg hover:shadow-lg transition-transform hover:-translate-y-1">
+                            Order This Creation
+                        </button>
+                        <button onclick="goToStep(1)"
+                            class="w-full bg-white text-gray-700 border border-gray-200 py-4 rounded-2xl font-bold transition hover:bg-gray-50">
+                            Try Another Photo/Design
+                        </button>
+                    </div>
+                    <p class="text-center text-xs text-gray-400 font-medium">Note: AI generation is for visualization
+                        purposes. Final product may vary slightly.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="viton.js"></script>
+    <script>
+        function loadHeader() {
+            fetch('../header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading header:', error));
+        }
+        window.onload = loadHeader;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>header</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
+</head>
+<header>
+    <div class="logo">SHIRTIFY</div>
+    <nav>
+        <ul>
+            <li><a href="../homescreen/homescreen.html">Home</a></li>
+            <li><a href="../shopscreen/shopscreen.html">Shop</a></li>
+            <li><a href="../customizescreen/customizescreen.html">Design Studio</a></li>
+            <li><a href="../customizescreen/mydesigns.html">My Designs</a></li>
+            <li><a href="../customizescreen/viton.html">AI Try On</a></li>
+            <li><a href="../aboutscreen/about.html">About</a></li>
+        </ul>
+    </nav>
+    <div class="header-actions">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search products">
+        </div>
+        <div class="icons">
+            <div class="icon-wrapper" style="position: relative; display: inline-block;">
+                <i class="fas fa-shopping-cart" onclick="window.location.href='../addtocart/cart.html'" type="button"
+                    style="cursor: pointer;"></i>
+                <span class="cart-count"
+                    style="position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; display: none; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">0</span>
+            </div>
+            <i class="fas fa-box" onclick="window.location.href='../orderinfo/orderhistory.html'" title="My Orders"
+                style="cursor: pointer;"></i>
+            <i class="fas fa-sign-out-alt" onclick="window.location.href='../login/login.html'"></i>
+        </div>
+    </div>
+</header>
+
+<script>
+    // Global function to update cart count badge
+    function updateCartCountBadge() {
+        const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+        const cartBadge = document.querySelector('.cart-count');
+        if (cartBadge) {
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // Initialize cart count when header loads
+    updateCartCountBadge();
+
+    // Listen for storage changes (when cart is updated from another tab/window)
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'cartItems') {
+            updateCartCountBadge();
+        }
+    });
+
+    // Listen for custom cart update event
+    window.addEventListener('cartUpdated', updateCartCountBadge);
+</script>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shirtify Design Studio</title>
+    <link rel="stylesheet" href="customizescreen.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="studio-container">
+        <div class="studio-header">
+            <h1>Design Studio</h1>
+            <div class="action-buttons">
+                <button class="btn-save" onclick="saveDesign()">Save</button>
+                <button class="btn-add" onclick="addCustomToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="top-controls">
+            <div class="input-group">
+                <label>Design Name</label>
+                <input type="text" id="design-name" value="My Custom Shirt">
+            </div>
+            <div class="input-group">
+                <label>Select Product</label>
+                <select id="product-select">
+                    <option value="2500">Classic Cotton Tee - RS 2500.00</option>
+                    <option value="3500">Premium Blend - RS 3500.00</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="editor-layout">
+            <div class="canvas-section">
+                <div class="toolbar shadow-sm">
+                    <button onclick="addText()" title="Add Text" class="tool-btn"><i class="fas fa-font"></i></button>
+                    <button onclick="addRect()" title="Add Rectangle" class="tool-btn"><i
+                            class="fas fa-square"></i></button>
+                    <button onclick="addCircle()" title="Add Circle" class="tool-btn"><i
+                            class="fas fa-circle"></i></button>
+                    <button onclick="triggerUpload()" title="Upload Image" class="tool-btn"><i
+                            class="fas fa-image"></i></button>
+                    <div class="separator"></div>
+                    <button onclick="undo()" title="Undo" class="tool-btn"><i class="fas fa-undo"></i></button>
+                    <button onclick="redo()" title="Redo" class="tool-btn"><i class="fas fa-redo"></i></button>
+                    <button onclick="deleteObject()" title="Delete Selection" class="tool-btn text-red-500"><i
+                            class="fas fa-trash"></i></button>
+                    <div class="separator"></div>
+                    <button id="view-toggle" onclick="toggleView()" title="Toggle 3D View"
+                        class="tool-btn mode-toggle-btn">
+                        <i class="fas fa-cube"></i> View 3D
+                    </button>
+                </div>
+
+                <div class="canvas-container-outer">
+                    <div id="canvas-wrapper" class="canvas-wrapper">
+                        <img id="tshirt-template" src="../shopscreen/cotton%20t-shirt.jpg" class="tshirt-overlay">
+                        <div class="drawing-area">
+                            <canvas id="main-canvas" width="300" height="400"></canvas>
+                        </div>
+                    </div>
+                    <div id="three-container" class="hidden"></div>
+                </div>
+            </div>
+
+            <aside class="properties-sidebar">
+                <h3>Properties</h3>
+
+                <div class="prop-group">
+                    <label>Font Size</label>
+                    <input type="number" id="font-size-input" value="24">
+                </div>
+
+                <div class="prop-group">
+                    <label>Color (Fill / Text)</label>
+                    <div class="color-picker-row">
+                        <input type="color" id="fill-color" value="#10B981">
+                        <input type="text" id="color-hex" value="#10B981">
+                    </div>
+                </div>
+
+                <div class="prop-group">
+                    <label>Opacity</label>
+                    <input type="range" id="opacity" min="0" max="1" step="0.1" value="1">
+                </div>
+
+                <div class="grid-props">
+                    <div class="prop-group">
+                        <label>X Pos</label>
+                        <input type="number" id="pos-x">
+                    </div>
+                    <div class="prop-group">
+                        <label>Y Pos</label>
+                        <input type="number" id="pos-y">
+                    </div>
+                    <div class="prop-group">
+                        <label>Width</label>
+                        <input type="number" id="obj-width">
+                    </div>
+                    <div class="prop-group">
+                        <label>Height</label>
+                        <input type="number" id="obj-height">
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <input type="file" id="image-upload" hidden accept="image/*">
+
+    <script src="customizescreen.js"></script>
+    <script>
+        // header-loader.js
+        function loadHeader() {
+            fetch('../header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading header:', error));
+        }
+
+        // Run the function when the page loads
+        window.onload = loadHeader;
+    </script>
+</body>
+
+</html>

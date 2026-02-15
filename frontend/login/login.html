@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shirtify - Login & Sign Up</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="header-section">
+            <div class="logo-area">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h1>SHIRTIFY</h1>
+            </div>
+            <p>Design, customize, and shop your perfect tee</p>
+        </div>
+
+        <div class="tab-container">
+            <button class="tab active" id="loginTabBtn" onclick="switchTab('login')">Login</button>
+            <button class="tab" id="signUpTabBtn" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginForm" class="form-content login-form">
+            <form id="authForm">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="........." required>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="../forgot/forgot.html" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupForm" class="form-content signup-form">
+            <form id="signupFormElement">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="..........." required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="..........." required>
+                </div>
+
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                </div>
+
+                <button type="submit" class="btn-create">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const signUpTabBtn = document.getElementById('signUpTabBtn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.remove('active');
+                loginTabBtn.classList.add('active');
+                signUpTabBtn.classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.add('active');
+                loginTabBtn.classList.remove('active');
+                signUpTabBtn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
